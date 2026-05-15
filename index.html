@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloudie | Sweet Quest (Full Portfolio)</title>
+    <meta name="description" content="Ho Nguyen Anh Thu (Cloudie): one-page candy-map portfolio for growth marketing." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --pink-hot: #ff4fa3;
+        --pink-soft: #ffb8df;
+        --mint: #7bed9f;
+        --lime: #c8ff7a;
+        --sky: #6ec8ff;
+        --sun: #ffe566;
+        --choco: #5c3317;
+        --cream: #fff8e7;
+        --ink: #3a1448;
+        --ink-soft: #6b3d7a;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Nunito", system-ui, sans-serif;
+        color: var(--ink);
+        background: #f1f5f9;
+      }
+      body::before {
+        content: "";
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        opacity: 0.4;
+        background-image: radial-gradient(rgba(148, 163, 184, 0.35) 1px, transparent 1px);
+        background-size: 20px 20px;
+      }
+      main {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ===== TOP HUD (Candy Crush style) ===== */
+      .top-hud {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 300;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px 14px;
+        background: #ff4fa3;
+        border-bottom: 5px solid #9c1454;
+        box-shadow: 0 8px 0 rgba(156, 20, 84, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      }
+      .hud-stat {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #fff;
+        text-shadow: 0 2px 0 #9c1454;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .hud-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        flex: 1;
+      }
+      .hud-nav a {
+        font-family: "Fredoka", sans-serif;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #5c3317;
+        background: #fff9c4;
+        border: 3px solid #c47f00;
+        border-radius: 14px;
+        padding: 8px 10px;
+        text-decoration: none;
+        box-shadow: 0 5px 0 #c47f00, inset 0 2px 0 rgba(255, 255, 255, 0.85);
+      }
+      .hud-nav a:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      /* ===== Sections ===== */
+      .candy-section {
+        position: relative;
+        padding: 96px 16px 72px;
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+      /* Full-bleed flat chapter themes */
+      .candy-section[data-theme] {
+        isolation: isolate;
+      }
+      .candy-section[data-theme]::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100vw;
+        top: 0;
+        bottom: 0;
+        background-color: var(--theme-bg);
+        z-index: 0;
+        pointer-events: none;
+      }
+      .deco-layer,
+      .sticker-cloud {
+        z-index: 1;
+      }
+      .candy-section[data-theme] .chapter-head,
+      .candy-section[data-theme] .grid-2,
+      .candy-section[data-theme] > p,
+      .candy-section[data-theme] > article,
+      .candy-section[data-theme] > .jump-row,
+      .candy-section[data-theme] .intro-content-stack,
+      .candy-section[data-theme] .intro-icon-field,
+      .candy-section[data-theme] .section-title-block,
+      .candy-section[data-theme] .map-inner {
+        position: relative;
+        z-index: 2;
+      }
+      [data-theme="intro"] {
+        --theme-bg: #fce7f3;
+        --theme-accent: #db2777;
+        --theme-card-border: #f472b6;
+        --theme-stat: #ec4899;
+        --theme-sticker-ring: #fbcfe8;
+        --theme-blob-a: rgba(219, 39, 119, 0.2);
+        --theme-blob-b: rgba(244, 114, 182, 0.18);
+      }
+      [data-theme="map"] {
+        --theme-bg: #bae6fd;
+        --theme-accent: #0284c7;
+        --theme-card-border: #38bdf8;
+        --theme-stat: #0ea5e9;
+        --theme-sticker-ring: #7dd3fc;
+        --theme-blob-a: rgba(14, 165, 233, 0.2);
+        --theme-blob-b: rgba(56, 189, 248, 0.16);
+      }
+      [data-theme="player"] {
+        --theme-bg: #ede9fe;
+        --theme-accent: #7c3aed;
+        --theme-card-border: #a78bfa;
+        --theme-stat: #8b5cf6;
+        --theme-sticker-ring: #c4b5fd;
+        --theme-blob-a: rgba(124, 58, 237, 0.15);
+        --theme-blob-b: rgba(167, 139, 250, 0.15);
+      }
+      [data-theme="aiesec"] {
+        --theme-bg: #dbeafe;
+        --theme-accent: #2563eb;
+        --theme-card-border: #60a5fa;
+        --theme-stat: #3b82f6;
+        --theme-sticker-ring: #93c5fd;
+        --theme-blob-a: rgba(37, 99, 235, 0.14);
+        --theme-blob-b: rgba(96, 165, 250, 0.14);
+      }
+      [data-theme="jti"] {
+        --theme-bg: #dcfce7;
+        --theme-accent: #16a34a;
+        --theme-card-border: #4ade80;
+        --theme-stat: #22c55e;
+        --theme-sticker-ring: #86efac;
+        --theme-blob-a: rgba(22, 163, 74, 0.14);
+        --theme-blob-b: rgba(74, 222, 128, 0.12);
+      }
+      [data-theme="wmedia"] {
+        --theme-bg: #ccfbf1;
+        --theme-accent: #0d9488;
+        --theme-card-border: #5eead4;
+        --theme-stat: #14b8a6;
+        --theme-sticker-ring: #99f6e4;
+        --theme-blob-a: rgba(13, 148, 136, 0.14);
+        --theme-blob-b: rgba(45, 212, 191, 0.12);
+      }
+      [data-theme="buzzup"] {
+        --theme-bg: #f3e8ff;
+        --theme-accent: #9333ea;
+        --theme-card-border: #c084fc;
+        --theme-stat: #a855f7;
+        --theme-sticker-ring: #d8b4fe;
+        --theme-blob-a: rgba(147, 51, 234, 0.12);
+        --theme-blob-b: rgba(192, 132, 252, 0.12);
+      }
+      [data-theme="lungta"] {
+        --theme-bg: #ecfccb;
+        --theme-accent: #65a30d;
+        --theme-card-border: #a3e635;
+        --theme-stat: #84cc16;
+        --theme-sticker-ring: #bef264;
+        --theme-blob-a: rgba(101, 163, 13, 0.14);
+        --theme-blob-b: rgba(190, 242, 100, 0.14);
+      }
+      [data-theme="innovation"] {
+        --theme-bg: #e0f2fe;
+        --theme-accent: #0369a1;
+        --theme-card-border: #38bdf8;
+        --theme-stat: #0ea5e9;
+        --theme-sticker-ring: #7dd3fc;
+        --theme-blob-a: rgba(3, 105, 161, 0.12);
+        --theme-blob-b: rgba(14, 165, 233, 0.1);
+      }
+      [data-theme="bonus"] {
+        --theme-bg: #fef9c3;
+        --theme-accent: #ca8a04;
+        --theme-card-border: #facc15;
+        --theme-stat: #eab308;
+        --theme-sticker-ring: #fde047;
+        --theme-blob-a: rgba(202, 138, 4, 0.14);
+        --theme-blob-b: rgba(250, 204, 21, 0.14);
+      }
+      [data-theme="contact"] {
+        --theme-bg: #ffe4e6;
+        --theme-accent: #e11d48;
+        --theme-card-border: #fb7185;
+        --theme-stat: #f43f5e;
+        --theme-sticker-ring: #fecdd3;
+        --theme-blob-a: rgba(225, 29, 72, 0.12);
+        --theme-blob-b: rgba(251, 113, 133, 0.12);
+      }
+      .candy-section--intro {
+        position: relative;
+        isolation: isolate;
+        overflow: visible;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      /* Floating growth / game icons (intro) */
+      .intro-icon-field {
+        position: absolute;
+        inset: -20px -24px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .intro-content-stack {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .float-icon {
+        position: absolute;
+        filter: drop-shadow(0 8px 14px rgba(180, 40, 120, 0.35));
+        animation: iconBob 5.5s ease-in-out infinite;
+      }
+      .float-icon svg {
+        display: block;
+        width: clamp(44px, 11vw, 64px);
+        height: clamp(44px, 11vw, 64px);
+      }
+      .float-icon--1 {
+        left: 2%;
+        top: 8%;
+        animation-delay: 0s;
+      }
+      .float-icon--2 {
+        right: 4%;
+        top: 14%;
+        animation-delay: -0.8s;
+      }
+      .float-icon--3 {
+        left: 8%;
+        top: 42%;
+        animation-delay: -1.5s;
+      }
+      .float-icon--4 {
+        right: 2%;
+        top: 38%;
+        animation-delay: -2s;
+      }
+      .float-icon--5 {
+        left: 0%;
+        bottom: 22%;
+        animation-delay: -1.2s;
+      }
+      .float-icon--6 {
+        right: 6%;
+        bottom: 18%;
+        animation-delay: -2.4s;
+      }
+      .float-icon--7 {
+        left: 18%;
+        bottom: 6%;
+        animation-delay: -0.5s;
+      }
+      .float-icon--8 {
+        right: 14%;
+        bottom: 10%;
+        animation-delay: -3s;
+      }
+      .float-icon--9 {
+        left: 42%;
+        top: 4%;
+        animation-delay: -1.8s;
+      }
+      .float-icon--10 {
+        right: 38%;
+        bottom: 4%;
+        animation-delay: -2.2s;
+      }
+      @keyframes iconBob {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-5deg) scale(1);
+        }
+        50% {
+          transform: translateY(-16px) rotate(6deg) scale(1.05);
+        }
+      }
+      /* Map decoration cluster */
+      .map-deco-cluster {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 6;
+      }
+      .map-float {
+        position: absolute;
+        animation: iconBob 6s ease-in-out infinite;
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18));
+      }
+      .map-float svg {
+        width: clamp(48px, 12vw, 76px);
+        height: clamp(48px, 12vw, 76px);
+        display: block;
+      }
+      .mf-1 {
+        left: -4%;
+        top: 6%;
+      }
+      .mf-2 {
+        right: -2%;
+        top: 22%;
+        animation-delay: -1s;
+      }
+      .mf-3 {
+        left: 4%;
+        bottom: 8%;
+        animation-delay: -2s;
+      }
+      .mf-4 {
+        right: 8%;
+        bottom: 14%;
+        animation-delay: -2.6s;
+      }
+      .title-xl {
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        line-height: 1.05;
+        margin: 0 0 12px;
+        color: #fff;
+        text-shadow: 0 4px 0 #c71585, 0 6px 18px rgba(255, 80, 180, 0.6);
+      }
+      .lead {
+        font-weight: 700;
+        font-size: clamp(1rem, 2.4vw, 1.2rem);
+        max-width: 560px;
+        color: var(--ink-soft);
+        line-height: 1.55;
+      }
+      .badge-roll {
+        display: inline-block;
+        font-family: "Fredoka", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--sun), var(--pink-soft));
+        border: 3px solid #fff;
+        box-shadow: 0 6px 0 #d4338e;
+        margin-bottom: 16px;
+      }
+      .avatar-ring {
+        width: min(200px, 52vw);
+        aspect-ratio: 1;
+        margin: 24px auto;
+        border-radius: 50%;
+        padding: 10px;
+        background: conic-gradient(from 120deg, var(--pink-hot), var(--sun), var(--mint), var(--sky), var(--pink-hot));
+        box-shadow: 0 16px 40px rgba(255, 80, 160, 0.45);
+      }
+      .avatar-ring-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 25%, #fff 0%, #ffe8f8 50%, #e0f7ff 100%);
+        border: 6px solid #fff;
+        display: grid;
+        place-items: center;
+      }
+
+      /* Sweet cards */
+      .sweet-card {
+        background: #ffffff;
+        border: 5px solid var(--theme-card-border, var(--choco));
+        border-radius: 26px;
+        padding: 22px 24px;
+        box-shadow: 0 14px 0 rgba(15, 23, 42, 0.08), 0 22px 40px rgba(15, 23, 42, 0.06), inset 0 3px 0 rgba(255, 255, 255, 0.9);
+        position: relative;
+        overflow: visible;
+      }
+      .sweet-card::before,
+      .sweet-card::after {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        pointer-events: none;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.12));
+      }
+      .sweet-card::before {
+        content: "";
+        top: -6px;
+        right: 12px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f472b6' d='M12 2l1.5 4h4.5l-3.5 2.7 1.3 4.3L12 14.9 8.2 13l1.3-4.3L6 6h4.5z'/%3E%3Cpath fill='%23fde047' d='M5 15l1 2.5 2.7.3-2 1.7.6 2.6L5 20.4l-2.3 1.7.6-2.6-2-1.7 2.7-.3z'/%3E%3C/svg%3E");
+      }
+      .sweet-card::after {
+        content: "";
+        bottom: -8px;
+        left: 10px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='13' r='9' fill='%23fbcfe8' stroke='%23db2777' stroke-width='2'/%3E%3Cpath fill='%23fff' d='M9 10h6v2H9zm0 3h4v2H9z' opacity='.9'/%3E%3C/svg%3E");
+      }
+      .sweet-card h2 {
+        font-family: "Fredoka", sans-serif;
+        margin: 0 0 12px;
+        font-size: 1.35rem;
+        color: var(--choco);
+      }
+      .sweet-card ul {
+        margin: 0;
+        padding-left: 1.2rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        line-height: 1.55;
+      }
+      .grid-2 {
+        display: grid;
+        gap: 20px;
+      }
+      @media (min-width: 880px) {
+        .grid-2 {
+          grid-template-columns: 1fr 1fr;
+          align-items: start;
+        }
+      }
+      .tag-pill {
+        display: inline-block;
+        font-family: "Fredoka", sans-serif;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border-radius: 12px;
+        border: 3px dashed rgba(199, 21, 133, 0.55);
+        background: rgba(255, 255, 255, 0.85);
+        margin-bottom: 10px;
+      }
+      .chapter-head h1 {
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        margin: 0 0 10px;
+        color: var(--choco);
+      }
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .meta-row span {
+        font-weight: 800;
+        font-size: 0.88rem;
+        padding: 6px 12px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 2px solid rgba(255, 182, 193, 0.8);
+      }
+      .stat-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .stat-bubble {
+        flex: 1 1 110px;
+        text-align: center;
+        padding: 12px 10px;
+        border-radius: 18px;
+        background: #ffffff;
+        border: 4px solid var(--theme-stat, #d2691e);
+        box-shadow: 0 6px 0 rgba(15, 23, 42, 0.06);
+      }
+      .stat-bubble strong {
+        display: block;
+        font-family: "Fredoka", sans-serif;
+        font-size: 1.3rem;
+        color: var(--theme-accent, var(--pink-hot));
+      }
+      .stat-bubble small {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #fff;
+        border: 2px solid var(--theme-accent, var(--sky));
+        font-weight: 800;
+        font-size: 0.78rem;
+        margin: 4px 4px 0 0;
+      }
+      .btn-jelly {
+        font-family: "Fredoka", sans-serif;
+        font-weight: 700;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        border: 4px solid #7b1fa2;
+        background: linear-gradient(120deg, var(--pink-hot), #e040fb);
+        color: #fff;
+        text-decoration: none;
+        box-shadow: 0 8px 0 #6a1b9a, inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      }
+      .btn-jelly--cream {
+        background: linear-gradient(180deg, #fffef8 0%, #ffe9a8 100%);
+        color: var(--choco);
+        border-color: #c47f00;
+        box-shadow: 0 8px 0 #c47f00;
+      }
+      .section-title-block {
+        position: relative;
+        z-index: 5;
+        text-align: center;
+        margin-bottom: 28px;
+        padding: 0 12px;
+      }
+      .section-title-block h2 {
+        font-family: "Fredoka", sans-serif;
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+        color: #fff;
+        text-shadow: 0 3px 0 #b03060;
+        margin: 0 0 8px;
+      }
+      .section-title-block p {
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.95);
+        margin: 0;
+      }
+
+      /* ===== WORLD MAP (Candy path) ===== */
+      #map {
+        max-width: none;
+        padding-left: 0;
+        padding-right: 0;
+      }
+      [data-theme="map"] .section-title-block h2 {
+        color: var(--choco);
+        text-shadow: none;
+      }
+      [data-theme="map"] .section-title-block p {
+        color: var(--ink-soft);
+      }
+      .map-inner {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 96px 12px 100px;
+        position: relative;
+      }
+      /* Parallax candy props */
+      .candy-prop {
+        position: absolute;
+        pointer-events: none;
+        opacity: 0.85;
+        filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15));
+        z-index: 4;
+      }
+      .map-board {
+        position: relative;
+        width: 100%;
+        min-height: 1240px;
+      }
+      .map-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        z-index: 2;
+      }
+      /* Level nodes (HTML overlay on % positions) */
+      .lvl-pin {
+        position: absolute;
+        z-index: 20;
+        width: 86px;
+        height: 86px;
+        margin-left: -43px;
+        margin-top: -43px;
+        border-radius: 50%;
+        background: #fce7f3;
+        border: 6px solid #fbbf24;
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85), 0 14px 0 #d97706, 0 20px 28px rgba(15, 23, 42, 0.18), inset 0 4px 0 rgba(255, 255, 255, 0.65);
+        display: grid;
+        place-items: center;
+        font-size: 1.9rem;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.2s ease;
+      }
+      .lvl-pin:hover {
+        transform: scale(1.1) translateY(-4px);
+      }
+      .lvl-pin .num {
+        position: absolute;
+        top: -8px;
+        right: -6px;
+        background: var(--sun);
+        color: var(--choco);
+        font-family: "Fredoka", sans-serif;
+        font-weight: 800;
+        font-size: 0.72rem;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 3px solid #fff;
+      }
+      .lvl-pin .stars {
+        position: absolute;
+        top: -26px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+      }
+      /* Pin positions (anchor wrap, same as legacy pins) */
+      .lvl-pin-wrap.pin--1 {
+        left: 8%;
+        top: 4%;
+      }
+      .lvl-pin-wrap.pin--2 {
+        left: 42%;
+        top: 14%;
+      }
+      .lvl-pin-wrap.pin--3 {
+        left: 72%;
+        top: 28%;
+      }
+      .lvl-pin-wrap.pin--4 {
+        left: 48%;
+        top: 44%;
+      }
+      .lvl-pin-wrap.pin--5 {
+        left: 18%;
+        top: 58%;
+      }
+      .lvl-pin-wrap.pin--6 {
+        left: 58%;
+        top: 72%;
+      }
+      .lvl-pin-wrap.pin--7 {
+        left: 22%;
+        top: 86%;
+      }
+      /* Pin hover summary (job era stats) */
+      .lvl-pin-wrap {
+        position: absolute;
+        z-index: 20;
+        width: 86px;
+        height: 86px;
+        margin-left: -43px;
+        margin-top: -43px;
+      }
+      .lvl-pin-wrap .lvl-pin {
+        position: static;
+        width: 86px;
+        height: 86px;
+        margin: 0;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        appearance: none;
+        -webkit-appearance: none;
+      }
+      .lvl-pin-wrap .lvl-pin:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 4px;
+      }
+      .pin-tooltip {
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 6px);
+        transform: translateX(-50%) translateY(6px);
+        width: min(268px, 72vw);
+        padding: 12px 12px 10px;
+        border-radius: 18px;
+        background: linear-gradient(165deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 231, 0.97));
+        border: 4px solid var(--choco);
+        box-shadow: 0 12px 0 rgba(210, 105, 30, 0.45), 0 18px 36px rgba(92, 51, 23, 0.22);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+        z-index: 30;
+      }
+      .lvl-pin-wrap:hover .pin-tooltip,
+      .lvl-pin-wrap:focus-within .pin-tooltip {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+      .pin-tooltip-title {
+        margin: 0 0 8px;
+        font-family: "Fredoka", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--choco);
+        text-align: center;
+        line-height: 1.25;
+      }
+      .pin-tooltip-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .pin-tooltip-bubble {
+        text-align: center;
+        padding: 8px 4px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #fff, #fff5e1);
+        border: 3px solid #d2691e;
+        box-shadow: 0 4px 0 rgba(210, 105, 30, 0.28);
+      }
+      .pin-tooltip-bubble strong {
+        display: block;
+        font-family: "Fredoka", sans-serif;
+        font-size: 0.95rem;
+        color: var(--pink-hot);
+        line-height: 1.15;
+      }
+      .pin-tooltip-bubble span {
+        display: block;
+        font-size: 0.58rem;
+        font-weight: 800;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        margin-top: 2px;
+        line-height: 1.2;
+      }
+      .pin-tooltip-jump {
+        display: block;
+        margin-top: 10px;
+        text-align: center;
+        font-family: "Fredoka", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #7b1fa2;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .pin-tooltip-jump:hover {
+        color: var(--pink-hot);
+      }
+      .legend-row {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        max-width: 900px;
+        margin: 28px auto 0;
+        padding: 0 12px;
+      }
+      .legend-tile {
+        background: rgba(255, 255, 255, 0.88);
+        border: 4px solid #2e7d32;
+        border-radius: 18px;
+        padding: 12px 14px;
+        font-weight: 800;
+        font-size: 0.88rem;
+        text-align: center;
+        box-shadow: 0 8px 0 rgba(46, 125, 50, 0.35);
+      }
+
+      /* Deco hills */
+      .hill {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 120px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .hill svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .jump-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 24px;
+      }
+      .sticker-cloud {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .deco-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .deco-blob {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .deco-blob--a {
+        width: min(200px, 42vw);
+        height: min(200px, 42vw);
+        background: var(--theme-blob-a, rgba(148, 163, 184, 0.2));
+        top: 6%;
+        right: -48px;
+      }
+      .deco-blob--b {
+        width: min(140px, 34vw);
+        height: min(140px, 34vw);
+        background: var(--theme-blob-b, rgba(148, 163, 184, 0.16));
+        bottom: 10%;
+        left: -36px;
+      }
+      .deco-mega {
+        position: absolute;
+        width: clamp(96px, 20vw, 168px);
+        height: auto;
+        opacity: 0.38;
+        bottom: 4%;
+        right: 2%;
+        pointer-events: none;
+      }
+      .deco-mini {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        opacity: 0.42;
+        pointer-events: none;
+      }
+      .deco-mini--a {
+        top: 16%;
+        left: 5%;
+      }
+      .deco-mini--b {
+        top: 38%;
+        right: 8%;
+      }
+      .sticker {
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: #ffffff;
+        border: 3px solid var(--theme-sticker-ring, rgba(255, 255, 255, 0.95));
+        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+        animation: stickerFloat 5s ease-in-out infinite;
+      }
+      .sticker .sticker-svg {
+        width: 26px;
+        height: 26px;
+        display: block;
+      }
+      .sticker.s2 {
+        animation-delay: -1.1s;
+      }
+      .sticker.s3 {
+        animation-delay: -2.2s;
+      }
+      .sticker.s4 {
+        animation-delay: -3.1s;
+      }
+      .sticker--tl {
+        left: -8px;
+        top: 20px;
+        transform: rotate(-12deg);
+      }
+      .sticker--tr {
+        right: -8px;
+        top: 32px;
+        transform: rotate(10deg);
+      }
+      .sticker--bl {
+        left: 10px;
+        bottom: 18px;
+        transform: rotate(8deg);
+      }
+      .sticker--br {
+        right: 8px;
+        bottom: 8px;
+        transform: rotate(-10deg);
+      }
+      @keyframes stickerFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-8deg);
+        }
+        50% {
+          transform: translateY(-8px) rotate(7deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .lvl-pin:hover {
+          transform: none;
+        }
+        .float-icon,
+        .map-float {
+          animation: none !important;
+        }
+        .pin-tooltip {
+          transition: none;
+        }
+        .sticker {
+          animation: none !important;
+        }
+      }
+      @media (max-width: 780px) {
+        .sticker {
+          width: 38px;
+          height: 38px;
+          font-size: 1.05rem;
+          opacity: 0.85;
+        }
+        .sticker--tl,
+        .sticker--tr {
+          top: 12px;
+        }
+        .sticker--bl,
+        .sticker--br {
+          bottom: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-hud" role="banner">
+      <div class="hud-stat" aria-hidden="true"><span>❤️</span> 20</div>
+      <nav class="hud-nav" aria-label="One page sections">
+        <a href="#intro">Intro</a>
+        <a href="#map">Map</a>
+        <a href="#player">Card</a>
+        <a href="#ch-aiesec">Lv1</a>
+        <a href="#ch-jti">Lv2</a>
+        <a href="#ch-wmedia">Lv3</a>
+        <a href="#ch-buzzup">Lv4</a>
+        <a href="#ch-lungta">Lv5</a>
+        <a href="#ch-innovation">Lv6</a>
+        <a href="#ch-bonus">Bonus</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="hud-stat" aria-hidden="true"><span>🪙</span> 420K+</div>
+    </header>
+
+    <main>
+      <!-- INTRO -->
+      <section id="intro" class="candy-section candy-section--intro" data-theme="intro">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <path fill="#fbcfe8" d="M70 18 L118 52 L98 108 L42 108 L22 52 Z" />
+            <circle cx="70" cy="62" r="22" fill="#fff" stroke="#db2777" stroke-width="4" />
+            <path fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round" d="M52 70 Q70 86 88 70" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#fce7f3" stroke="#db2777" stroke-width="3" /><path d="M15 24h18M24 15v18" stroke="#db2777" stroke-width="3" stroke-linecap="round" /></svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="28" height="22" rx="6" fill="#fff" stroke="#f472b6" stroke-width="3" /></svg>
+        </div>
+        <div class="intro-icon-field">
+          <!-- Growth marketing + campaign themed icons -->
+          <div class="float-icon float-icon--1" title="KPIs">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#ff4fa3" stroke-width="4"/><path d="M18 42h8V28h-8v14zm10 8h8V18h-8v32zm10-18h8v18h-8V32z" fill="#ff4fa3"/></svg>
+          </div>
+          <div class="float-icon float-icon--2" title="Targeting">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff7d6" stroke="#c47f00" stroke-width="4"/><circle cx="32" cy="32" r="14" fill="none" stroke="#ff4fa3" stroke-width="4"/><circle cx="32" cy="32" r="5" fill="#ff4fa3"/></svg>
+          </div>
+          <div class="float-icon float-icon--3" title="Campaigns">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="32" cy="38" rx="26" ry="16" fill="#fff" stroke="#7bed9f" stroke-width="4"/><path d="M14 38 L32 12 L50 38" fill="none" stroke="#ff4fa3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="float-icon float-icon--4" title="Social video">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="8" fill="#e3f2fd" stroke="#2196f3" stroke-width="4"/><path d="M28 26 L40 32 L28 38Z" fill="#ff4fa3"/></svg>
+          </div>
+          <div class="float-icon float-icon--5" title="Growth">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 48 L24 32 L36 40 L56 16" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 16h12v12" fill="none" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="float-icon float-icon--6" title="Community">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="22" cy="24" r="10" fill="#ffb8df" stroke="#fff" stroke-width="3"/><circle cx="42" cy="22" r="10" fill="#b388ff" stroke="#fff" stroke-width="3"/><path d="M12 52c4-12 14-16 22-16s18 4 22 16" fill="none" stroke="#5c3317" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="float-icon float-icon--7" title="Web3 / links">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 28h16M36 36h16" stroke="#7c4dff" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="28" r="10" fill="#fff" stroke="#7c4dff" stroke-width="4"/><circle cx="44" cy="36" r="10" fill="#fff" stroke="#7c4dff" stroke-width="4"/></svg>
+          </div>
+          <div class="float-icon float-icon--8" title="Events">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="10" y="16" width="44" height="40" rx="6" fill="#fff" stroke="#ff9800" stroke-width="4"/><path d="M10 26h44M22 10v12M42 10v12" stroke="#ff9800" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="float-icon float-icon--9" title="Rocket launch">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32 8 L44 36 H20 Z" fill="#ff5252" stroke="#fff" stroke-width="3"/><path d="M26 36 L20 52 L28 46 L32 52 L36 46 L44 52 Z" fill="#ffd54f"/></svg>
+          </div>
+          <div class="float-icon float-icon--10" title="Analytics">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="32" cy="52" rx="24" ry="6" fill="rgba(0,0,0,.1)"/><rect x="10" y="12" width="44" height="36" rx="6" fill="#fff" stroke="#00bcd4" stroke-width="4"/><path d="M18 34l10-8 8 6 10-14" fill="none" stroke="#ff4fa3" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="intro-content-stack">
+        <p class="badge-roll">🍭 Sweet quest mode: ON</p>
+        <h1 class="title-xl" id="intro-title">Roll the credits. You are on my map.</h1>
+        <p class="lead">
+          Hi, I am <strong>Ho Nguyen Anh Thu (Cloudie)</strong>. I do growth marketing for tech brands: campaign planning, content, video, and execution. This is a <strong>one-page</strong> portfolio. Hover pins for stats, then open each chapter.
+        </p>
+        <div class="avatar-ring" data-reveal>
+          <div class="avatar-ring-inner">
+            <svg width="120" height="120" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="h1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff5fa8" />
+                  <stop offset="100%" stop-color="#b388ff" />
+                </linearGradient>
+                <linearGradient id="s1" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#4ddbff" />
+                  <stop offset="100%" stop-color="#5cffc8" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="70" cy="118" rx="38" ry="14" fill="rgba(30,20,51,0.08)" />
+              <path d="M35 95 Q70 115 105 95 L98 72 Q70 60 42 72 Z" fill="url(#s1)" />
+              <circle cx="70" cy="52" r="34" fill="#ffe8f5" stroke="#fff" stroke-width="4" />
+              <path d="M36 48 Q70 8 104 48 Q96 28 70 22 Q44 28 36 48 Z" fill="url(#h1)" />
+              <ellipse cx="52" cy="54" rx="5" ry="7" fill="#1e1433" />
+              <ellipse cx="88" cy="54" rx="5" ry="7" fill="#1e1433" />
+              <path d="M58 68 Q70 78 82 68" fill="none" stroke="#1e1433" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+        <div class="jump-row">
+          <a class="btn-jelly" href="#map">▶ Follow the candy road</a>
+          <a class="btn-jelly btn-jelly--cream" href="#player">Player card</a>
+        </div>
+        <div class="sweet-card" data-reveal style="margin-top: 48px; max-width: 720px; text-align: center">
+          <h2>Three buffs I always equip</h2>
+          <p style="font-weight: 800; color: var(--ink-soft); margin: 0">Living diversity · Learn, unlearn, relearn · Staying solution oriented.</p>
+        </div>
+        </div>
+      </section>
+
+      <!-- MAP -->
+      <section id="map" class="candy-section" data-theme="map" aria-label="World map">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <circle cx="70" cy="70" r="54" fill="#e0f2fe" stroke="#0284c7" stroke-width="6" />
+            <path d="M42 82 L70 48 L98 82" fill="none" stroke="#0284c7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38 L24 10 L40 38 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="3" /></svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="26" rx="5" fill="#fff" stroke="#0ea5e9" stroke-width="3" /></svg>
+        </div>
+        <div class="section-title-block">
+          <h2>World map</h2>
+          <p>One scroll journey. Hover pins for quick stats, then open the full chapter.</p>
+        </div>
+        <div class="map-inner">
+          <div class="map-board" data-map-board>
+            <!-- floating candy props (parallax targets) -->
+            <svg class="candy-prop candy-prop--a" data-parallax="0.35" style="left: -2%; top: 18%; width: 72px" viewBox="0 0 60 120" aria-hidden="true">
+              <ellipse cx="30" cy="100" rx="28" ry="12" fill="rgba(0,0,0,.12)" />
+              <rect x="28" y="20" width="4" height="70" fill="#fff" />
+              <circle cx="30" cy="24" r="22" fill="#ff7eb9" stroke="#fff" stroke-width="4" />
+              <path d="M18 16 Q30 4 42 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+            </svg>
+            <svg class="candy-prop candy-prop--b" data-parallax="0.22" style="right: 0; top: 8%; width: 88px" viewBox="0 0 80 100" aria-hidden="true">
+              <circle cx="40" cy="50" r="36" fill="#7bed9f" stroke="#2e7d32" stroke-width="4" />
+              <path d="M20 50 Q40 30 60 50 Q40 70 20 50" fill="#c8ff9e" />
+            </svg>
+
+            <div class="map-deco-cluster" aria-hidden="true">
+              <div class="map-float mf-1" data-parallax="0.28">
+                <svg viewBox="0 0 72 72"><ellipse cx="36" cy="62" rx="22" ry="6" fill="rgba(0,0,0,.1)"/><path d="M36 12 L52 48 H20 Z" fill="#ffccbc"/><rect x="26" y="48" width="20" height="14" rx="4" fill="#f48fb1"/><ellipse cx="36" cy="14" rx="8" ry="6" fill="#d84315"/></svg>
+              </div>
+              <div class="map-float mf-2" data-parallax="0.18">
+                <svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="#fff59d" stroke="#fbc02d" stroke-width="4"/><path d="M36 14 L41 29 L56 29 L44 38 L49 54 L36 44 L23 54 L28 38 L16 29 L31 29 Z" fill="#f57f17"/></svg>
+              </div>
+              <div class="map-float mf-3" data-parallax="0.32">
+                <svg viewBox="0 0 72 72"><rect x="14" y="18" width="44" height="40" rx="8" fill="#e1f5fe" stroke="#039be5" stroke-width="4"/><circle cx="36" cy="38" r="12" fill="#b3e5fc"/><path d="M36 14 L36 8 M52 22 L58 16 M20 22 L14 16" stroke="#039be5" stroke-width="4" stroke-linecap="round"/></svg>
+              </div>
+              <div class="map-float mf-4" data-parallax="0.2">
+                <svg viewBox="0 0 72 72"><path d="M10 38 Q36 8 62 38 Q36 54 10 38" fill="#fce4ec" stroke="#ec407a" stroke-width="4"/><circle cx="36" cy="36" r="8" fill="#fff"/></svg>
+              </div>
+            </div>
+
+            <svg class="map-svg" viewBox="0 0 900 1180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="gRoad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffe566" />
+                  <stop offset="50%" stop-color="#fff3b0" />
+                  <stop offset="100%" stop-color="#ffc9f3" />
+                </linearGradient>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="8" result="b" />
+                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+              <!-- thick frosting road -->
+              <path
+                d="M 130 100 C 260 80 320 200 420 210 S 620 160 700 280 S 780 420 620 520 S 400 560 260 640 S 180 780 360 860 S 560 920 520 1040"
+                fill="none"
+                stroke="#ff4fa3"
+                stroke-width="36"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                opacity="0.35"
+              />
+              <path
+                id="pathRoute"
+                d="M 130 100 C 260 80 320 200 420 210 S 620 160 700 280 S 780 420 620 520 S 400 560 260 640 S 180 780 360 860 S 560 920 520 1040"
+                fill="none"
+                stroke="url(#gRoad)"
+                stroke-width="28"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                filter="url(#glow)"
+              />
+              <!-- chocolate drizzle -->
+              <path
+                d="M 130 100 C 260 80 320 200 420 210 S 620 160 700 280 S 780 420 620 520 S 400 560 260 640 S 180 780 360 860 S 560 920 520 1040"
+                fill="none"
+                stroke="#5c3317"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="14 18"
+                opacity="0.55"
+              />
+              <g id="runner" transform="translate(110,80)">
+                <circle r="36" fill="rgba(255,255,255,.25)" />
+                <svg width="72" height="72" viewBox="0 0 140 140" x="-36" y="-36">
+                  <defs>
+                    <linearGradient id="rh" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff5fa8" />
+                      <stop offset="100%" stop-color="#b388ff" />
+                    </linearGradient>
+                    <linearGradient id="rs" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#4ddbff" />
+                      <stop offset="100%" stop-color="#5cffc8" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="70" cy="118" r="28" fill="rgba(30,20,51,0.12)" />
+                  <path d="M38 96 Q70 114 102 96 L96 74 Q70 64 44 74 Z" fill="url(#rs)" />
+                  <circle cx="70" cy="54" r="32" fill="#ffe8f5" stroke="#fff" stroke-width="4" />
+                  <path d="M38 50 Q70 12 102 50 Q94 32 70 26 Q46 32 38 50 Z" fill="url(#rh)" />
+                  <ellipse cx="54" cy="56" rx="5" ry="6" fill="#1e1433" />
+                  <ellipse cx="86" cy="56" rx="5" ry="6" fill="#1e1433" />
+                  <path d="M60 70 Q70 78 80 70" fill="none" stroke="#1e1433" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </g>
+            </svg>
+
+            <div class="lvl-pin-wrap pin--1">
+              <button type="button" class="lvl-pin" aria-label="Level 1 AIESEC. Hover for stat preview. Use link inside bubble to open chapter."><span class="stars">⭐⭐⭐</span><span class="num">1</span>🎓</button>
+              <aside class="pin-tooltip">
+                <p class="pin-tooltip-title">AIESEC era · youth leadership</p>
+                <div class="pin-tooltip-stats">
+                  <div class="pin-tooltip-bubble"><strong>9.7</strong><span>Peak score /10</span></div>
+                  <div class="pin-tooltip-bubble"><strong>522</strong><span>Thinker attendees</span></div>
+                  <div class="pin-tooltip-bubble"><strong>682</strong><span>Thinker sign-ups</span></div>
+                  <div class="pin-tooltip-bubble"><strong>95%</strong><span>Wave CX positive</span></div>
+                  <div class="pin-tooltip-bubble"><strong>11</strong><span>Ambassadors led</span></div>
+                  <div class="pin-tooltip-bubble"><strong>60</strong><span>Students on journey</span></div>
+                </div>
+                <a class="pin-tooltip-jump" href="#ch-aiesec">Open chapter</a>
+              </aside>
+            </div>
+            <div class="lvl-pin-wrap pin--2">
+              <button type="button" class="lvl-pin" aria-label="Level 2 JTI. Hover for stat preview."><span class="stars">⭐⭐⭐</span><span class="num">2</span>🏢</button>
+              <aside class="pin-tooltip">
+                <p class="pin-tooltip-title">JTI · corporate comms</p>
+                <div class="pin-tooltip-stats">
+                  <div class="pin-tooltip-bubble"><strong>4.7/5</strong><span>Green Office mood</span></div>
+                  <div class="pin-tooltip-bubble"><strong>93%</strong><span>Eco habits</span></div>
+                  <div class="pin-tooltip-bubble"><strong>~70M</strong><span>VND charity peak</span></div>
+                  <div class="pin-tooltip-bubble"><strong>3K</strong><span>Bags recycled</span></div>
+                  <div class="pin-tooltip-bubble"><strong>8+</strong><span>Company events</span></div>
+                  <div class="pin-tooltip-bubble"><strong>120</strong><span>Countries brand reach</span></div>
+                </div>
+                <a class="pin-tooltip-jump" href="#ch-jti">Open chapter</a>
+              </aside>
+            </div>
+            <div class="lvl-pin-wrap pin--3">
+              <button type="button" class="lvl-pin" aria-label="Level 3 W.Media. Hover for stat preview."><span class="stars">⭐⭐⭐</span><span class="num">3</span>☁️</button>
+              <aside class="pin-tooltip">
+                <p class="pin-tooltip-title">W.Media · APAC events</p>
+                <div class="pin-tooltip-stats">
+                  <div class="pin-tooltip-bubble"><strong>1,500+</strong><span>Thailand guests</span></div>
+                  <div class="pin-tooltip-bubble"><strong>700+</strong><span>Hanoi guests</span></div>
+                  <div class="pin-tooltip-bubble"><strong>40+</strong><span>Sponsors / cycle</span></div>
+                  <div class="pin-tooltip-bubble"><strong>4</strong><span>Countries hosted</span></div>
+                  <div class="pin-tooltip-bubble"><strong>70+</strong><span>Thailand speakers</span></div>
+                  <div class="pin-tooltip-bubble"><strong>30+</strong><span>Thailand sponsors</span></div>
+                </div>
+                <a class="pin-tooltip-jump" href="#ch-wmedia">Open chapter</a>
+              </aside>
+            </div>
+            <div class="lvl-pin-wrap pin--4">
+              <button type="button" class="lvl-pin" aria-label="Level 4 BuzzUp. Hover for stat preview."><span class="stars">⭐⭐⭐</span><span class="num">4</span>⛓️</button>
+              <aside class="pin-tooltip">
+                <p class="pin-tooltip-title">BuzzUp · Web3 growth</p>
+                <div class="pin-tooltip-stats">
+                  <div class="pin-tooltip-bubble"><strong>+2K</strong><span>Followers</span></div>
+                  <div class="pin-tooltip-bubble"><strong>180K</strong><span>Impressions</span></div>
+                  <div class="pin-tooltip-bubble"><strong>7.3%</strong><span>Engagement</span></div>
+                  <div class="pin-tooltip-bubble"><strong>2,000</strong><span>App downloads</span></div>
+                  <div class="pin-tooltip-bubble"><strong>25</strong><span>KOLs coached</span></div>
+                  <div class="pin-tooltip-bubble"><strong>800+</strong><span>X campaign joins</span></div>
+                </div>
+                <a class="pin-tooltip-jump" href="#ch-buzzup">Open chapter</a>
+              </aside>
+            </div>
+            <div class="lvl-pin-wrap pin--5">
+              <button type="button" class="lvl-pin" aria-label="Level 5 Lungta. Hover for stat preview."><span class="stars">⭐⭐⭐</span><span class="num">5</span>🥾</button>
+              <aside class="pin-tooltip">
+                <p class="pin-tooltip-title">Lungta · adventure startup</p>
+                <div class="pin-tooltip-stats">
+                  <div class="pin-tooltip-bubble"><strong>5</strong><span>Gen Z crew</span></div>
+                  <div class="pin-tooltip-bubble"><strong>4</strong><span>Tour routes live</span></div>
+                  <div class="pin-tooltip-bubble"><strong>6 mo</strong><span>Jun to Nov run</span></div>
+                  <div class="pin-tooltip-bubble"><strong>IG</strong><span>Reels + Meta ads</span></div>
+                  <div class="pin-tooltip-bubble"><strong>UEH</strong><span>Blossom side quest</span></div>
+                  <div class="pin-tooltip-bubble"><strong>Meta</strong><span>Ads + reels stack</span></div>
+                </div>
+                <a class="pin-tooltip-jump" href="#ch-lungta">Open chapter</a>
+              </aside>
+            </div>
+            <div class="lvl-pin-wrap pin--6">
+              <button type="button" class="lvl-pin" aria-label="Level 6 Innovation Hub. Hover for stat preview."><span class="stars">⭐⭐⭐</span><span class="num">6</span>🤖</button>
+              <aside class="pin-tooltip">
+                <p class="pin-tooltip-title">Innovation Hub · tech now</p>
+                <div class="pin-tooltip-stats">
+                  <div class="pin-tooltip-bubble"><strong>420K+</strong><span>Views / month peak</span></div>
+                  <div class="pin-tooltip-bubble"><strong>300K</strong><span>FB views / mo</span></div>
+                  <div class="pin-tooltip-bubble"><strong>80K</strong><span>YT Shorts / mo</span></div>
+                  <div class="pin-tooltip-bubble"><strong>40K</strong><span>TikTok / mo</span></div>
+                  <div class="pin-tooltip-bubble"><strong>5</strong><span>Vending pilot fleet</span></div>
+                  <div class="pin-tooltip-bubble"><strong>IMC</strong><span>Launch rhythm</span></div>
+                </div>
+                <a class="pin-tooltip-jump" href="#ch-innovation">Open chapter</a>
+              </aside>
+            </div>
+            <div class="lvl-pin-wrap pin--7">
+              <button type="button" class="lvl-pin" aria-label="Bonus competitions. Hover for stat preview."><span class="stars">⭐⭐⭐</span><span class="num">★</span>✨</button>
+              <aside class="pin-tooltip">
+                <p class="pin-tooltip-title">Bonus · contests</p>
+                <div class="pin-tooltip-stats">
+                  <div class="pin-tooltip-bubble"><strong>Top 8</strong><span>Thinkathon case</span></div>
+                  <div class="pin-tooltip-bubble"><strong>Top 16</strong><span>Data sprint</span></div>
+                  <div class="pin-tooltip-bubble"><strong>ASIP</strong><span>USAID delegate</span></div>
+                  <div class="pin-tooltip-bubble"><strong>SDGs</strong><span>Zero waste pitch</span></div>
+                  <div class="pin-tooltip-bubble"><strong>3 Miền</strong><span>Digital Creatory</span></div>
+                  <div class="pin-tooltip-bubble"><strong>UEL</strong><span>Club competition</span></div>
+                </div>
+                <a class="pin-tooltip-jump" href="#ch-bonus">Open chapter</a>
+              </aside>
+            </div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-tile">🎯 Hover a pin for a stat sheet right on the map</div>
+            <div class="legend-tile">🔗 Use Open chapter in the bubble to jump down</div>
+            <div class="legend-tile">💌 Resume lives at the bottom</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAYER -->
+      <section id="player" class="candy-section" data-theme="player">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <rect x="28" y="32" width="84" height="76" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="5" />
+            <circle cx="54" cy="62" r="9" fill="#7c3aed" />
+            <circle cx="86" cy="62" r="9" fill="#7c3aed" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 36 L24 8 L38 36 Z" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3" /></svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#fff" stroke="#a78bfa" stroke-width="3" /></svg>
+        </div>
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker sticker--tl" aria-hidden="true"
+            ><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="5" y="11" width="22" height="12" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+              <circle cx="11" cy="17" r="2.5" fill="#7c3aed" />
+              <circle cx="21" cy="17" r="2.5" fill="#7c3aed" />
+              <path d="M23 11V8h4v3" stroke="#a78bfa" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
+          </span>
+          <span class="sticker sticker--tr s2" aria-hidden="true"
+            ><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 6c6 2 10 7 10 13 0 9-6 11-10 13-4-2-10-4-10-13 0-6 4-11 10-13z" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+              <path d="M11 18c2 3 6 3 9 0" stroke="#7c3aed" stroke-width="2" fill="none" stroke-linecap="round" /></svg>
+          </span>
+          <span class="sticker sticker--bl s3" aria-hidden="true"
+            ><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#fde047" stroke="#ca8a04" stroke-width="2" d="M16 4l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" /></svg>
+          </span>
+        </div>
+        <div class="blob-deco blob-deco--1" data-parallax="0.32" style="position:absolute;width:280px;height:280px;right:-60px;top:40px;border-radius:50%;background:#c4b5fd;filter:blur(50px);opacity:.35;pointer-events:none;z-index:0"></div>
+        <div class="chapter-head" data-reveal style="position:relative">
+          <span class="tag-pill">📇 Player card</span>
+          <h1>Ho Nguyen Anh Thu <span style="color: var(--pink-hot)">(Cloudie)</span></h1>
+          <div class="meta-row">
+            <span>🎓 UEH, Marketing · GPA 3.25/4</span>
+            <span>📜 CM1 Certified Marketer</span>
+            <span>🌐 English · 中文 basics</span>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top: 28px; position: relative">
+          <article class="sweet-card" data-reveal>
+            <h2>Player stats</h2>
+            <ul>
+              <li><strong>Education:</strong> UEH, Marketing (2020 to 2024)</li>
+              <li><strong>Certs:</strong> CM1 Certified Marketer</li>
+              <li><strong>Languages:</strong> Vietnamese, English, beginner Chinese</li>
+              <li><strong>Skill buffs:</strong> campaign planning, stakeholder comms, performance readouts, content and video, team leadership</li>
+            </ul>
+            <p style="margin-top: 14px; font-weight: 700; color: var(--ink-soft)">
+              Long form story archive:
+              <a href="https://sites.google.com/view/honguyenanhthu-portfolio/about-me" target="_blank" rel="noopener noreferrer" style="color: var(--pink-hot)">My Colorful Journey</a>
+              (Google Sites, same chapters as this map).
+            </p>
+          </article>
+          <article class="sweet-card" data-reveal>
+            <h2>Why the candy fantasy</h2>
+            <p style="font-weight: 800; color: var(--ink-soft); line-height: 1.6; margin: 0">
+              Marketing is a long run. Every brief is a new level: you pick up skills, grab buffs, and unlock more map. This page is that loop in bright colors so recruiters remember it five minutes later.
+            </p>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>20+</strong><small>Events shipped</small></div>
+              <div class="stat-bubble"><strong>4</strong><small>Countries on site</small></div>
+              <div class="stat-bubble"><strong>420K+</strong><small>Views one CEX month</small></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTERS -->
+      <section id="ch-aiesec" class="candy-section" data-theme="aiesec">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <circle cx="70" cy="70" r="52" fill="#dbeafe" stroke="#2563eb" stroke-width="5" />
+            <ellipse cx="70" cy="70" rx="52" ry="20" fill="none" stroke="#2563eb" stroke-width="3" />
+            <path d="M18 70h104M70 18v104" fill="none" stroke="#60a5fa" stroke-width="3" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 28 L24 6 L38 28 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="3" /></svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="26" rx="6" fill="#fff" stroke="#3b82f6" stroke-width="3" /></svg>
+        </div>
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker sticker--tl" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 18h20v4H6z" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+            <path d="M16 8 L26 18 H6 Z" fill="#93c5fd" stroke="#2563eb" stroke-width="2" stroke-linejoin="round" />
+            <rect x="13" y="20" width="6" height="3" rx="1" fill="#2563eb" />
+          </svg></span>
+          <span class="sticker sticker--tr s2" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M8 10h14a3 3 0 013 3v7a3 3 0 01-3 3H13l-5 5v-5a3 3 0 01-3-3v-7a3 3 0 013-3z" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+            <path d="M12 15h8M12 19h5" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" />
+          </svg></span>
+          <span class="sticker sticker--br s3" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 26c-6-4.5-10-8.5-10-13a6 6 0 0112 0c0-3.3 2.7-6 6-6s6 2.7 6 6c0 4.5-4 8.5-10 13z" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" />
+          </svg></span>
+        </div>
+        <div class="chapter-head" data-reveal>
+          <span class="tag-pill">🎓 Level 1 · Youth leadership</span>
+          <h1>AIESEC in Vietnam</h1>
+          <div class="meta-row"><span>🎭 2021 Mind Your Mind + F.L.Y → 2022 IC + Wave CX</span><span>⭐ Satisfaction up to 9.7 / 10</span></div>
+        </div>
+        <article class="sweet-card" data-reveal style="margin-top: 24px">
+          <h2>Role timeline</h2>
+          <ul style="margin-bottom: 0">
+            <li>Customer Relations Manager, Wave Vietnam project</li>
+            <li>Marketing Executive, YouthSpeak event</li>
+            <li>Senior Internal Communications Executive (Team Leader)</li>
+            <li>Marketing Executive, F.L.Y Fire Leadership in Youth</li>
+            <li>Partnership Development Executive, Mind Your Mind</li>
+          </ul>
+          <p style="margin-top: 12px; font-weight: 700; color: var(--ink-soft); margin-bottom: 0">2021: Mind Your Mind + F.L.Y. 2022: IC + Wave CX.</p>
+        </article>
+
+        <article class="sweet-card" data-reveal style="margin-top: 20px">
+          <h2>Partnership Development · Mind Your Mind (Apr to Jun 2021)</h2>
+          <p style="font-weight: 700; color: var(--ink-soft); margin: 0 0 12px"><strong>Mind Your Mind</strong>: 2-day online event on stress management for university students.</p>
+          <div class="stat-row">
+            <div class="stat-bubble"><strong>2</strong><small>Days live</small></div>
+            <div class="stat-bubble"><strong>Zoom</strong><small>Online stage</small></div>
+            <div class="stat-bubble"><strong>Uni</strong><small>Student focus</small></div>
+          </div>
+          <ul style="margin-top: 14px">
+            <li>Built partnership strategy and outreach list</li>
+            <li>Ran cold calls and outreach emails</li>
+            <li>Prepared decks, proposals, and recap reports</li>
+            <li>Managed partner communication and follow-up</li>
+          </ul>
+        </article>
+
+        <article class="sweet-card" data-reveal style="margin-top: 20px">
+          <h2>Marketing Executive · F.L.Y Fire Leadership in Youth (Jul to Dec 2021)</h2>
+          <p style="font-weight: 700; color: var(--ink-soft); margin: 0 0 12px"><strong>F.L.Y</strong> develops youth leadership. Audience: university students. Key events: Thinker Rethink, From the Least to the Lead.</p>
+          <ul>
+            <li>Researched persona and built promotion plan</li>
+            <li>Owned content calendar and fanpage creatives</li>
+            <li>Coordinated execution with ops and partner teams</li>
+            <li>Managed media sponsors, ambassadors, KOLs, nano influencers</li>
+          </ul>
+        </article>
+
+        <div class="grid-2" style="margin-top: 20px">
+          <article class="sweet-card" data-reveal>
+            <h2>Thinker Rethink (two days)</h2>
+            <p style="font-weight: 700; color: var(--ink-soft); margin: 0 0 12px">2-day critical thinking event for students.</p>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>682</strong><small>Sign up forms</small></div>
+              <div class="stat-bubble"><strong>522</strong><small>Official attendees</small></div>
+              <div class="stat-bubble"><strong>+1,636</strong><small>Page likes</small></div>
+              <div class="stat-bubble"><strong>3,258</strong><small>Avg post reach</small></div>
+              <div class="stat-bubble"><strong>1</strong><small>Brand ambassador</small></div>
+              <div class="stat-bubble"><strong>1</strong><small>Media sponsor</small></div>
+              <div class="stat-bubble"><strong>8</strong><small>Media support</small></div>
+              <div class="stat-bubble"><strong>60K</strong><small>TikTok reach</small></div>
+            </div>
+          </article>
+          <article class="sweet-card" data-reveal>
+            <h2>From the Least to the Lead (five days)</h2>
+            <p style="font-weight: 700; color: var(--ink-soft); margin: 0 0 12px">5-day leadership development event for students.</p>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>263</strong><small>Sign up forms</small></div>
+              <div class="stat-bubble"><strong>153</strong><small>Official attendees</small></div>
+              <div class="stat-bubble"><strong>+321</strong><small>Page likes</small></div>
+              <div class="stat-bubble"><strong>2,365</strong><small>Avg post reach</small></div>
+              <div class="stat-bubble"><strong>2</strong><small>Brand ambassadors</small></div>
+              <div class="stat-bubble"><strong>8</strong><small>Nano influencers</small></div>
+              <div class="stat-bubble"><strong>1</strong><small>Media sponsor</small></div>
+              <div class="stat-bubble"><strong>7</strong><small>Media support</small></div>
+              <div class="stat-bubble"><strong>25K</strong><small>TikTok reach</small></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top: 24px">
+          <article class="sweet-card" data-reveal>
+            <h2>Senior IC · Team Leader (Jan to Jun 2022)</h2>
+            <p style="font-weight: 700; color: var(--ink-soft); margin: 0 0 10px"><strong>Sát Si Sây</strong> mascot helped drive internal culture and engagement.</p>
+            <ul>
+              <li>Led internal communication campaigns end to end</li>
+              <li>Built and upgraded Learning Hub with GA tracking</li>
+              <li>Ran Humans of LC HCMC, Coffee Talk, Cross Function Dating</li>
+              <li>Owned monthly recaps, birthday posts, and coordinator recruiting</li>
+            </ul>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>~100</strong><small>Members in the loop</small></div>
+              <div class="stat-bubble"><strong>5+</strong><small>Offline events hosted</small></div>
+              <div class="stat-bubble"><strong>9.5</strong><small>Offline satisfaction</small></div>
+            </div>
+          </article>
+          <article class="sweet-card" data-reveal>
+            <h2>Campaign scores members gave</h2>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>9.4</strong><small>Humans of LC HCMC</small></div>
+              <div class="stat-bubble"><strong>9.7</strong><small>Coffee Talk</small></div>
+              <div class="stat-bubble"><strong>9.0</strong><small>Cross function dating</small></div>
+            </div>
+            <p style="margin-top: 14px; font-weight: 800; color: var(--ink-soft)">Top campaign satisfaction: 9.7/10.</p>
+          </article>
+        </div>
+
+        <article class="sweet-card" data-reveal style="margin-top: 20px">
+          <h2>Customer Experience Team Leader (Jul to Dec 2022)</h2>
+          <p style="font-weight: 700; color: var(--ink-soft); margin: 0 0 12px">Led 3 teammates and 11 high school ambassadors for Wave Vietnam CX.</p>
+          <div class="stat-row">
+            <div class="stat-bubble"><strong>3</strong><small>Core teammates</small></div>
+            <div class="stat-bubble"><strong>11</strong><small>HS ambassadors</small></div>
+            <div class="stat-bubble"><strong>4</strong><small>Day live journey</small></div>
+            <div class="stat-bubble"><strong>60</strong><small>Students onboard</small></div>
+            <div class="stat-bubble"><strong>95%</strong><small>Positive pulse</small></div>
+            <div class="stat-bubble"><strong>9.0</strong><small>Satisfaction</small></div>
+          </div>
+          <ul style="margin-top: 14px">
+            <li>Set weekly planning and coaching cadence</li>
+            <li>Built nurture flow in Facebook community</li>
+            <li>Ran 4-day event: 60 students, 95% positive, 9.0/10 satisfaction</li>
+          </ul>
+        </article>
+
+        <div class="jump-row"><a class="btn-jelly btn-jelly--cream" href="#map">Back to map</a><a class="btn-jelly" href="#ch-jti">Next level →</a></div>
+      </section>
+
+      <section id="ch-jti" class="candy-section" data-theme="jti">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <rect x="28" y="28" width="84" height="84" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="5" />
+            <rect x="44" y="44" width="18" height="22" rx="2" fill="#fff" stroke="#22c55e" stroke-width="3" />
+            <rect x="78" y="52" width="18" height="14" rx="2" fill="#fff" stroke="#22c55e" stroke-width="3" />
+            <path d="M52 104h36" stroke="#16a34a" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V16h32v24" fill="#ecfdf5" stroke="#16a34a" stroke-width="3" /></svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="22" rx="12" ry="16" transform="rotate(-18 24 22)" fill="#dcfce7" stroke="#4ade80" stroke-width="3" /></svg>
+        </div>
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker sticker--tl" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="8" y="10" width="16" height="18" rx="2" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+            <path d="M12 16h8M12 20h8M12 24h5" stroke="#22c55e" stroke-width="2" stroke-linecap="round" />
+          </svg></span>
+          <span class="sticker sticker--tr s2" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 26 Q22 8 16 6 Q10 8 16 26z" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" />
+            <path d="M16 14v8M12 18l4-3 4 3" stroke="#15803d" stroke-width="2" stroke-linecap="round" />
+          </svg></span>
+          <span class="sticker sticker--bl s3" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M8 8h8v8H8V8zm8 0h8v8h-8V8zm0 8h8v8h-8v-8z" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />
+          </svg></span>
+        </div>
+        <div class="chapter-head" data-reveal>
+          <span class="tag-pill">🏢 Level 2 · Corporate comms</span>
+          <h1>JTI Vietnam, internship era</h1>
+          <div class="meta-row"><span>📅 Aug 2022 to Jun 2023</span><span>🌍 Geneva HQ · 120 countries footprint</span></div>
+        </div>
+        <p style="text-align: center; max-width: 720px; margin: 12px auto 0; font-weight: 700; color: var(--ink-soft)">Corporate communications intern covering internal comms, CSR, and admin operations.</p>
+        <div class="grid-2" style="margin-top: 24px">
+          <article class="sweet-card" data-reveal>
+            <h2>Core quest line</h2>
+            <ul>
+              <li>Owned internal communication content and design</li>
+              <li>Planned and executed 8+ company events</li>
+              <li>Supported CSR programs: Christmas, Green Office, Earth Month</li>
+            </ul>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>8+</strong><small>Internal events</small></div>
+              <div class="stat-bubble"><strong>120</strong><small>Countries footprint</small></div>
+            </div>
+          </article>
+          <article class="sweet-card" data-reveal>
+            <h2>Green Office program</h2>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>4.7/5</strong><small>Satisfaction</small></div>
+              <div class="stat-bubble"><strong>93%</strong><small>Eco habit adoption</small></div>
+            </div>
+            <p style="font-weight: 700; color: var(--ink-soft); margin: 10px 0 0">Contributed to Green Office certification.</p>
+          </article>
+        </div>
+        <article class="sweet-card" data-reveal style="margin-top: 20px">
+          <h2>Christmas fundraising (Sep to Dec 2022)</h2>
+          <p style="font-weight: 700; color: var(--ink-soft); margin: 0 0 10px">Fundraising for Bong Sen Charity Foundation.</p>
+          <div class="stat-row">
+            <div class="stat-bubble"><strong>~70M</strong><small>VND to Bong Sen peak</small></div>
+            <div class="stat-bubble"><strong>500+ kg</strong><small>Clothes (Sep)</small></div>
+            <div class="stat-bubble"><strong>~250</strong><small>Lucky wheel tickets</small></div>
+            <div class="stat-bubble"><strong>~50–60</strong><small>People / activation</small></div>
+          </div>
+          <ul style="margin-top: 14px">
+            <li><strong>Sep:</strong> Clothes + e-waste donation (500+ kg clothes, 10 kg devices)</li>
+            <li><strong>Oct:</strong> Environmental quiz + lucky wheel (~250 tickets)</li>
+            <li><strong>Nov:</strong> Calorie challenge (~15,000 kcal, 15M VND company donation)</li>
+            <li><strong>Dec:</strong> Volunteer kitchen in HCMC + Hanoi (~70M VND sent)</li>
+          </ul>
+        </article>
+        <article class="sweet-card" data-reveal style="margin-top: 20px">
+          <h2>Earth Month (Mar to Apr 2023)</h2>
+          <div class="stat-row">
+            <div class="stat-bubble"><strong>~3,000</strong><small>Bags collected</small></div>
+            <div class="stat-bubble"><strong>~150</strong><small>Plastic program folks</small></div>
+            <div class="stat-bubble"><strong>~100</strong><small>Bingo players</small></div>
+          </div>
+          <ul style="margin-top: 14px">
+            <li><strong>From Plastic to Fantastic:</strong> ~3,000 plastic bags recycled to tote bags</li>
+            <li><strong>Go-Green Bingo:</strong> eco engagement activity for employees</li>
+          </ul>
+        </article>
+        <div class="jump-row"><a class="btn-jelly btn-jelly--cream" href="#ch-aiesec">← Prev</a><a class="btn-jelly" href="#ch-wmedia">Next →</a></div>
+      </section>
+
+      <section id="ch-wmedia" class="candy-section" data-theme="wmedia">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <ellipse cx="70" cy="58" rx="58" ry="38" fill="#ccfbf1" stroke="#0d9488" stroke-width="5" />
+            <circle cx="44" cy="52" r="18" fill="#fff" stroke="#14b8a6" stroke-width="4" opacity="0.95" />
+            <circle cx="96" cy="58" r="22" fill="#fff" stroke="#14b8a6" stroke-width="4" opacity="0.95" />
+            <circle cx="70" cy="44" r="20" fill="#fff" stroke="#0d9488" stroke-width="4" opacity="0.95" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="22" r="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="3" /><circle cx="30" cy="20" r="9" fill="#ccfbf1" stroke="#14b8a6" stroke-width="3" /></svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="28" height="22" rx="4" fill="#fff" stroke="#5eead4" stroke-width="3" /></svg>
+        </div>
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker sticker--tl" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="14" cy="18" r="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+            <circle cx="22" cy="16" r="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+            <circle cx="18" cy="12" r="8" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2" />
+          </svg></span>
+          <span class="sticker sticker--tr s2" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="6" y="10" width="20" height="14" rx="2" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
+            <circle cx="22" cy="14" r="3" fill="#99f6e4" />
+            <path d="M8 22h16" stroke="#14b8a6" stroke-width="2" stroke-dasharray="3 2" />
+          </svg></span>
+          <span class="sticker sticker--br s4" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+            <ellipse cx="16" cy="16" rx="12" ry="5" fill="none" stroke="#5eead4" stroke-width="2" />
+            <path d="M16 4v24M4 16h24" stroke="#14b8a6" stroke-width="2" />
+          </svg></span>
+        </div>
+        <div class="chapter-head" data-reveal>
+          <span class="tag-pill">☁️ Level 3 · APAC stages</span>
+          <h1>W.Media, event operations</h1>
+          <div class="meta-row"><span>📅 Apr 2024 to Feb 2025</span><span>🌏 JP · TH · PH · VN</span></div>
+        </div>
+        <article class="sweet-card" data-reveal style="margin-top: 24px">
+          <h2>What is W.Media?</h2>
+          <p style="font-weight: 700; color: var(--ink-soft); margin: 0">APAC cloud and data center event platform from Singapore. I handled sponsor and event operations.</p>
+          <div class="stat-row">
+            <div class="stat-bubble"><strong>40+</strong><small>Sponsors / wave</small></div>
+            <div class="stat-bubble"><strong>700+ to 1.5K</strong><small>Guests per show wave</small></div>
+            <div class="stat-bubble"><strong>4</strong><small>Countries on ground</small></div>
+          </div>
+        </article>
+        <div class="grid-2" style="margin-top: 24px">
+          <article class="sweet-card" data-reveal>
+            <h2>Project: Thailand Cloud &amp; DC Convention 2024</h2>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>1,500+</strong><small>Attendees</small></div>
+              <div class="stat-bubble"><strong>50%</strong><small>International crowd</small></div>
+              <div class="stat-bubble"><strong>63%</strong><small>Decision makers &amp; end users</small></div>
+              <div class="stat-bubble"><strong>30+</strong><small>Sponsors</small></div>
+              <div class="stat-bubble"><strong>70+</strong><small>Speakers</small></div>
+            </div>
+            <p style="font-weight: 700; color: var(--ink-soft); margin-top: 12px; margin-bottom: 0">Key sponsors: Huawei, ZTE, Schneider Electric, Mitsubishi Generator Series, Alibaba Cloud, SITEM.</p>
+          </article>
+          <article class="sweet-card" data-reveal>
+            <h2>Everyday ops superpowers</h2>
+            <ul>
+              <li>Coordinated 40+ sponsors per cycle</li>
+              <li>Handled 700 to 1,500+ attendees per event</li>
+              <li>Produced sponsor packs, guides, and event branding</li>
+              <li>Delivered post-event reports and attendee data</li>
+            </ul>
+          </article>
+        </div>
+        <article class="sweet-card" data-reveal style="margin-top: 20px">
+          <h2>Project: Vietnam Cloud &amp; DC (Hanoi) 2024</h2>
+          <div class="stat-row">
+            <div class="stat-bubble"><strong>700+</strong><small>Senior IT &amp; DC pros</small></div>
+            <div class="stat-bubble"><strong>20+</strong><small>Speakers</small></div>
+            <div class="stat-bubble"><strong>40%</strong><small>C-level &amp; owners</small></div>
+            <div class="stat-bubble"><strong>15+</strong><small>Cloud DC exhibitors</small></div>
+            <div class="stat-bubble"><strong>300+</strong><small>End user guests</small></div>
+          </div>
+          <p style="font-weight: 700; color: var(--ink-soft); margin: 14px 0 0">
+            <strong>Gold:</strong> Rehlko. <strong>Silver:</strong> Uptime Institute, Schneider Electric, Megaduct. <strong>Bronze:</strong> Power Technologies, VTech, Stulz, CiTD Global Group, Kentik. <strong>Pre-event networking drinks:</strong> Mitsubishi Generator Series, Rehlko, Turner.
+          </p>
+        </article>
+        <div class="jump-row"><a class="btn-jelly btn-jelly--cream" href="#ch-jti">← Prev</a><a class="btn-jelly" href="#ch-buzzup">Next →</a></div>
+      </section>
+
+      <section id="ch-buzzup" class="candy-section" data-theme="buzzup">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <path d="M70 24 L108 70 L70 116 L32 70 Z" fill="#f3e8ff" stroke="#9333ea" stroke-width="5" />
+            <circle cx="70" cy="70" r="18" fill="#fff" stroke="#a855f7" stroke-width="4" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="14" cy="24" r="10" fill="none" stroke="#9333ea" stroke-width="4" />
+            <circle cx="34" cy="24" r="10" fill="none" stroke="#9333ea" stroke-width="4" />
+            <path d="M24 24h6" stroke="#c084fc" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><polyline points="6,36 16,20 26,28 42,8" fill="none" stroke="#c084fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker sticker--tl" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="11" cy="16" r="7" fill="none" stroke="#9333ea" stroke-width="3" />
+            <circle cx="21" cy="16" r="7" fill="none" stroke="#9333ea" stroke-width="3" />
+            <path d="M18 16h-4" stroke="#a855f7" stroke-width="3" />
+          </svg></span>
+          <span class="sticker sticker--tr s2" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 22 L10 14 14 18 18 10 22 14 26 8" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M22 8v4h4" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" />
+          </svg></span>
+          <span class="sticker sticker--bl s3" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="8" y="6" width="16" height="22" rx="3" fill="#faf5ff" stroke="#9333ea" stroke-width="2" />
+            <circle cx="16" cy="24" r="2" fill="#a855f7" />
+            <rect x="11" y="9" width="10" height="10" rx="2" fill="#ede9fe" stroke="#c084fc" stroke-width="1.5" />
+          </svg></span>
+        </div>
+        <div class="chapter-head" data-reveal>
+          <span class="tag-pill">⛓️ Level 4 · Web3 sprint</span>
+          <h1>BuzzUp Vietnam, part time</h1>
+          <div class="meta-row"><span>📅 Oct 2024 to Feb 2025</span><span>🪙 Hong Kong Web3 mobile apps</span></div>
+        </div>
+        <p style="text-align: center; max-width: 720px; margin: 12px auto 0; font-weight: 700; color: var(--ink-soft)">Hong Kong Web3 startup. I owned weekly content, campaigns, and KOL operations.</p>
+        <div class="grid-2" style="margin-top: 24px">
+          <article class="sweet-card" data-reveal>
+            <h2>How we grew the room</h2>
+            <ul>
+              <li>Produced weekly Web3 content</li>
+              <li>Ran X campaign with 800+ participants</li>
+              <li>Recruited and managed 25 KOLs</li>
+            </ul>
+          </article>
+          <article class="sweet-card" data-reveal>
+            <h2>Three month scoreboard</h2>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>+2K</strong><small>Followers</small></div>
+              <div class="stat-bubble"><strong>180K</strong><small>Impressions</small></div>
+              <div class="stat-bubble"><strong>7.3%</strong><small>Engagement</small></div>
+              <div class="stat-bubble"><strong>2,000</strong><small>App downloads</small></div>
+            </div>
+            <p style="font-weight: 700; color: var(--ink-soft); margin: 14px 0 0">3-month organic growth performance.</p>
+          </article>
+        </div>
+        <div class="jump-row"><a class="btn-jelly btn-jelly--cream" href="#ch-wmedia">← Prev</a><a class="btn-jelly" href="#ch-lungta">Next →</a></div>
+      </section>
+
+      <section id="ch-lungta" class="candy-section" data-theme="lungta">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <path d="M20 100 L70 28 L120 100 Z" fill="#ecfccb" stroke="#65a30d" stroke-width="6" stroke-linejoin="round" />
+            <path d="M44 100 L70 52 L96 100" fill="#d9f99d" stroke="#84cc16" stroke-width="4" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 L38 40 H10 Z" fill="#ecfccb" stroke="#65a30d" stroke-width="3" /></svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="26" rx="4" fill="#fff" stroke="#a3e635" stroke-width="3" /></svg>
+        </div>
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker sticker--tl" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M10 22 L12 10 L18 10 L20 22 Z" fill="#fefce8" stroke="#65a30d" stroke-width="2" />
+            <path d="M8 22h16v4H8z" fill="#ecfccb" stroke="#65a30d" stroke-width="2" />
+            <circle cx="13" cy="26" r="2" fill="#84cc16" /><circle cx="19" cy="26" r="2" fill="#84cc16" />
+          </svg></span>
+          <span class="sticker sticker--tr s2" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="12" y="6" width="8" height="22" rx="2" fill="#854d0e" stroke="#65a30d" stroke-width="2" />
+            <path d="M8 12 L16 4 L24 12 L20 28 H12 Z" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" />
+          </svg></span>
+          <span class="sticker sticker--br s3" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 12 L16 8 L26 12 L26 22 L16 26 L6 22 Z" fill="#fefce8" stroke="#65a30d" stroke-width="2" />
+            <path d="M10 14 L16 12 L22 14 M10 18 L22 18" stroke="#84cc16" stroke-width="1.5" />
+          </svg></span>
+        </div>
+        <div class="chapter-head" data-reveal>
+          <span class="tag-pill">🥾 Level 5 · Adventure</span>
+          <h1>Lungta Adventure, co founder</h1>
+          <div class="meta-row"><span>📅 Jun to Nov 2025</span><span>🌲 Five person Gen Z crew</span></div>
+        </div>
+        <p style="text-align: center; max-width: 760px; margin: 12px auto 0; font-weight: 700; color: var(--ink-soft)">Co-founded a Gen Z trekking startup. I led marketing strategy, content, ads, and social operations.</p>
+        <div class="stat-row" style="max-width: 720px; margin: 18px auto 0; justify-content: center">
+          <div class="stat-bubble"><strong>5</strong><small>Co founders</small></div>
+          <div class="stat-bubble"><strong>4</strong><small>Tour routes</small></div>
+          <div class="stat-bubble"><strong>6 mo</strong><small>Jun to Nov arc</small></div>
+          <div class="stat-bubble"><strong>IG</strong><small>Threads stack</small></div>
+        </div>
+        <div class="grid-2" style="margin-top: 24px">
+          <article class="sweet-card" data-reveal>
+            <h2>Marketing boss battle</h2>
+            <ul>
+              <li>Created Instagram and Threads content</li>
+              <li>Produced reels and ran targeted ads</li>
+              <li>Designed brochures and campaign assets</li>
+              <li>Managed social calendar and tour comms</li>
+            </ul>
+            <p style="margin-top: 12px"><span class="chip">📸 Content</span><span class="chip">🎯 Ads</span><span class="chip">🗺️ Ops</span></p>
+          </article>
+          <article class="sweet-card" data-reveal>
+            <h2>Routes on the map (official names)</h2>
+            <ul style="font-weight: 700; color: var(--ink-soft); line-height: 1.7">
+              <li><span lang="vi">Khám phá Bù Gia Mập</span> (two days one night)</li>
+              <li><span lang="vi">Bàu Sấu Cát Tiên</span> (two days one night)</li>
+              <li><span lang="vi">Khám phá Thác Mưa Bay</span></li>
+              <li><span lang="vi">Cát Tiên Ride &amp; Hike</span></li>
+            </ul>
+            <p style="margin-top: 12px; font-weight: 700; color: var(--ink-soft)">These are the same core routes shown in my older Red page portfolio.</p>
+          </article>
+        </div>
+        <article class="sweet-card" data-reveal style="margin-top: 20px">
+          <h2>Side quest: Blossom Your Story (UEH Digital Marketing)</h2>
+          <p style="font-weight: 700; color: var(--ink-soft); margin: 0; line-height: 1.65">UEH Digital Marketing project: personalized bouquet service based on customer stories and emotions.</p>
+        </article>
+        <div class="jump-row"><a class="btn-jelly btn-jelly--cream" href="#ch-buzzup">← Prev</a><a class="btn-jelly" href="#ch-innovation">Next →</a></div>
+      </section>
+
+      <section id="ch-innovation" class="candy-section" data-theme="innovation">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <rect x="30" y="36" width="80" height="68" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="5" />
+            <rect x="44" y="52" width="52" height="36" rx="4" fill="#fff" stroke="#0ea5e9" stroke-width="4" />
+            <circle cx="54" cy="44" r="5" fill="#0369a1" /><circle cx="86" cy="44" r="5" fill="#0369a1" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v6M18 8h12" fill="none" stroke="#0369a1" stroke-width="3" stroke-linecap="round" /></svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 L28 18 H20 Z M24 18v18M14 40h20" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" /></svg>
+        </div>
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker sticker--tl" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="8" y="10" width="16" height="14" rx="3" fill="#f0f9ff" stroke="#0369a1" stroke-width="2" />
+            <circle cx="13" cy="16" r="2" fill="#0369a1" /><circle cx="19" cy="16" r="2" fill="#0369a1" />
+            <path d="M16 6v4M12 8h8" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+          </svg></span>
+          <span class="sticker sticker--tr s2" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M18 4 L12 18h8l-2 10 12-14h-8l2-10z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5" />
+          </svg></span>
+          <span class="sticker sticker--bl s3" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 4 L22 18 H10 Z" fill="#bae6fd" stroke="#0369a1" stroke-width="2" />
+            <path d="M12 18 L10 26 L16 22 L22 26 L20 18" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+          </svg></span>
+        </div>
+        <div class="chapter-head" data-reveal>
+          <span class="tag-pill">🤖 Level 6 · Tech stack (now)</span>
+          <h1>Innovation Hub, senior associate planner</h1>
+          <div class="meta-row"><span>📅 Aug 2025 · present</span><span>⚡ CEX · vending · retail media</span></div>
+        </div>
+        <p style="text-align: center; max-width: 760px; margin: 12px auto 0; font-weight: 700; color: var(--ink-soft)">Technology and AI company. I manage social content/video, IMC execution, and user acquisition support.</p>
+        <div class="grid-2" style="margin-top: 24px">
+          <article class="sweet-card" data-reveal>
+            <h2>Project: centralized crypto exchange (CEX)</h2>
+            <ul>
+              <li>Built referral and affiliate schemes with agencies</li>
+              <li>Supported IMC planning for major launches</li>
+              <li>Delivered strong organic social growth in one peak month</li>
+            </ul>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>~300K</strong><small>FB views / peak mo</small></div>
+              <div class="stat-bubble"><strong>~80K</strong><small>YT Shorts / peak mo</small></div>
+              <div class="stat-bubble"><strong>~40K</strong><small>TikTok / peak mo</small></div>
+            </div>
+          </article>
+          <article class="sweet-card" data-reveal>
+            <h2>Project: vending machine and retail media</h2>
+            <ul>
+              <li>Supported launch of first 5 vending machines</li>
+              <li>Owned one machine marketing plan end to end</li>
+              <li>Supported retail media planning and pilots</li>
+            </ul>
+            <div class="stat-row">
+              <div class="stat-bubble"><strong>420K+</strong><small>Monthly views (FB+YT+TT)</small></div>
+              <div class="stat-bubble"><strong>IMC</strong><small>Launch rhythm</small></div>
+            </div>
+          </article>
+        </div>
+        <div class="jump-row"><a class="btn-jelly btn-jelly--cream" href="#ch-lungta">← Prev</a><a class="btn-jelly" href="#ch-bonus">Next →</a></div>
+      </section>
+
+      <section id="ch-bonus" class="candy-section" data-theme="bonus">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <path d="M70 18 L88 58 H52 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="5" stroke-linejoin="round" />
+            <rect x="44" y="58" width="52" height="44" rx="6" fill="#fef08a" stroke="#eab308" stroke-width="5" />
+            <path d="M54 102h32" stroke="#ca8a04" stroke-width="6" stroke-linecap="round" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 L30 18 H18 Z M24 18v22" fill="none" stroke="#eab308" stroke-width="3" stroke-linecap="round" /></svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#fef9c3" stroke="#ca8a04" stroke-width="3" /></svg>
+        </div>
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker sticker--tl" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M10 12h12l2 4H8z" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+            <path d="M8 16h16v12H8z" fill="#fef9c3" stroke="#eab308" stroke-width="2" />
+            <path d="M14 22h4" stroke="#ca8a04" stroke-width="2" stroke-linecap="round" />
+          </svg></span>
+          <span class="sticker sticker--tr s2" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 4 L18 12 L26 10 L20 16 L24 24 L16 20 L8 24 L12 16 L6 10 L14 12 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+          </svg></span>
+          <span class="sticker sticker--br s4" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="11" fill="none" stroke="#fde047" stroke-width="2" />
+            <circle cx="16" cy="16" r="7" fill="none" stroke="#eab308" stroke-width="2" />
+            <circle cx="16" cy="16" r="3" fill="#ca8a04" />
+          </svg></span>
+        </div>
+        <div class="chapter-head" data-reveal>
+          <span class="tag-pill">✨ Bonus stage</span>
+          <h1>Competitions and extra quests</h1>
+          <div class="meta-row"><span>🏆 Step out of the comfort zone</span></div>
+        </div>
+        <p style="text-align: center; max-width: 720px; margin: 12px auto 0; font-weight: 700; color: var(--ink-soft)">Selected competitions and programs that shaped my problem-solving and strategic thinking.</p>
+        <div class="grid-2" style="margin-top: 24px">
+          <article class="sweet-card" data-reveal>
+            <h2>ASEAN Social Impact Program 2023</h2>
+            <p style="font-weight: 800; color: var(--ink-soft); margin: 0">USAID + Fulbright program. Theme: Towards Zero Waste. I pitched a <strong>Black Soldier Fly</strong> model for university canteens.</p>
+          </article>
+          <article class="sweet-card" data-reveal>
+            <h2>Hackathons and data sprints</h2>
+            <p style="font-weight: 800; color: var(--ink-soft); margin: 0">Thinkathon (VCO Group): Top 8, employer branding case. Heading for the Future: Top 16, data analysis.</p>
+          </article>
+        </div>
+        <div class="stat-row" style="margin-top: 20px; max-width: 900px; margin-left: auto; margin-right: auto">
+          <div class="stat-bubble"><strong>Top 8</strong><small>Thinkathon VCO</small></div>
+          <div class="stat-bubble"><strong>Top 16</strong><small>Heading for the Future</small></div>
+          <div class="stat-bubble"><strong>ASIP</strong><small>USAID pitch lane</small></div>
+          <div class="stat-bubble"><strong>SDGs</strong><small>Zero waste lens</small></div>
+        </div>
+        <article class="sweet-card" data-reveal style="margin-top: 20px">
+          <h2>Digital Creatory (Marketing UEL Club)</h2>
+          <p style="font-weight: 800; color: var(--ink-soft); margin: 0">Academic digital content competition by Marketing UEL Club. Team <span lang="vi">Cú Đêm</span>, brand <span lang="vi">3 Miền</span>, shoppertainment-focused digital marketing plan.</p>
+        </article>
+        <div class="jump-row"><a class="btn-jelly btn-jelly--cream" href="#ch-innovation">← Prev</a><a class="btn-jelly" href="#contact">Finish →</a></div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="candy-section" data-theme="contact" style="padding-bottom: 120px">
+        <div class="deco-layer" aria-hidden="true">
+          <span class="deco-blob deco-blob--a"></span>
+          <span class="deco-blob deco-blob--b"></span>
+          <svg class="deco-mega" viewBox="0 0 140 140" aria-hidden="true">
+            <rect x="28" y="44" width="84" height="56" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="5" />
+            <path d="M28 50 L70 82 L112 50" fill="none" stroke="#fb7185" stroke-width="5" stroke-linejoin="round" />
+          </svg>
+          <svg class="deco-mini deco-mini--a" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h32v22a4 4 0 01-4 4H12a4 4 0 01-4-4V14z" fill="#fff1f2" stroke="#e11d48" stroke-width="3" /></svg>
+          <svg class="deco-mini deco-mini--b" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="22" r="6" fill="#fecdd3" stroke="#fb7185" stroke-width="2" /><circle cx="32" cy="22" r="6" fill="#fce7f3" stroke="#f472b6" stroke-width="2" /></svg>
+        </div>
+        <div class="sticker-cloud" aria-hidden="true">
+          <span class="sticker sticker--tl" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 10h20v14l-10 6-10-6V10z" fill="#fff1f2" stroke="#e11d48" stroke-width="2" />
+            <path d="M6 12l10 8 10-8" fill="none" stroke="#fb7185" stroke-width="2" />
+          </svg></span>
+          <span class="sticker sticker--tr s2" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="8" y="6" width="16" height="22" rx="2" fill="#fff" stroke="#e11d48" stroke-width="2" />
+            <path d="M12 12h8M12 16h8M12 20h5" stroke="#fb7185" stroke-width="2" stroke-linecap="round" />
+          </svg></span>
+          <span class="sticker sticker--bl s3" aria-hidden="true"><svg class="sticker-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="10" cy="16" r="5" fill="#fecdd3" stroke="#e11d48" stroke-width="1.5" />
+            <circle cx="16" cy="16" r="5" fill="#fde047" stroke="#ca8a04" stroke-width="1.5" />
+            <circle cx="22" cy="16" r="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" />
+          </svg></span>
+        </div>
+        <div class="chapter-head" data-reveal>
+          <span class="tag-pill">💌 Save point</span>
+          <h1>Let us keep the story going</h1>
+          <div class="meta-row"><span>📱 +84 908 101 163</span><span>✉️ honguyenanhthu08@gmail.com</span></div>
+        </div>
+        <div class="grid-2" style="margin-top: 24px">
+          <article class="sweet-card" data-reveal>
+            <h2>Earlier portfolio</h2>
+            <p style="font-weight: 800; color: var(--ink-soft)">
+              <a href="https://sites.google.com/view/honguyenanhthu-portfolio/about-me" target="_blank" rel="noopener noreferrer" style="color: var(--pink-hot)">My Colorful Journey →</a>
+            </p>
+            <p style="font-weight: 700; color: var(--ink-soft); margin: 0">Same story, different wrapper. This page is the arcade build.</p>
+          </article>
+          <article class="sweet-card" data-reveal>
+            <h2>Resume PDF</h2>
+            <p style="font-weight: 800; color: var(--ink-soft); margin-top: 0">Downloads live next to this folder on your machine.</p>
+            <a class="btn-jelly" href="../00.%20Data/Resume%20-%20Ho%20Nguyen%20Anh%20Thu.pdf" download="Resume-Ho-Nguyen-Anh-Thu.pdf">⬇ Grab PDF</a>
+          </article>
+        </div>
+        <p style="text-align: center; margin-top: 36px; font-weight: 800; color: var(--ink-soft)">Thanks for scrolling the whole sugar rush.</p>
+        <div class="jump-row"><a class="btn-jelly btn-jelly--cream" href="#intro">Replay intro</a></div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script>
+      (function () {
+        function showEverything() {
+          document.querySelectorAll("[data-reveal], .sweet-card, .chapter-head, .legend-tile").forEach(function (el) {
+            el.style.opacity = "1";
+            el.style.transform = "none";
+            el.style.filter = "none";
+          });
+        }
+
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced || typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+          document.documentElement.classList.add("reduce-motion");
+          showEverything();
+          return;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        var revealEls = gsap.utils.toArray("[data-reveal], .sweet-card, .chapter-head, .legend-tile");
+        revealEls = revealEls.filter(function (el, i, arr) {
+          return arr.indexOf(el) === i;
+        });
+
+        revealEls.forEach(function (el) {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 36, scale: 0.97 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.75,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 92%",
+                toggleActions: "play none none none",
+                once: true,
+              },
+            }
+          );
+        });
+
+        function unstickPassedSections() {
+          revealEls.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.bottom < 0) {
+              gsap.set(el, { opacity: 1, y: 0, scale: 1 });
+            }
+          });
+        }
+
+        gsap.utils.toArray("[data-parallax]").forEach(function (el) {
+          var amt = parseFloat(el.getAttribute("data-parallax") || "0.25");
+          var sec = el.closest("section") || document.body;
+          gsap.fromTo(
+            el,
+            { y: -amt * 90 },
+            {
+              y: amt * 90,
+              ease: "none",
+              scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: 1.05 },
+            }
+          );
+        });
+
+        gsap.utils.toArray(".chapter-head h1, #intro-title").forEach(function (h1) {
+          var wrap = h1.closest("section") || h1.parentElement;
+          gsap.fromTo(
+            h1,
+            { scale: 1, y: 0 },
+            {
+              scale: 0.94,
+              y: -14,
+              ease: "none",
+              scrollTrigger: { trigger: wrap, start: "top top", end: "bottom top", scrub: 0.5 },
+            }
+          );
+        });
+
+        var mapSec = document.getElementById("map");
+        var pathEl = document.getElementById("pathRoute");
+        var runner = document.getElementById("runner");
+        if (pathEl && runner) {
+          var pt0 = pathEl.getPointAtLength(0);
+          runner.setAttribute("transform", "translate(" + (pt0.x - 36) + "," + (pt0.y - 36) + ")");
+        }
+        if (pathEl && runner && mapSec) {
+          var len = pathEl.getTotalLength();
+          ScrollTrigger.create({
+            trigger: mapSec,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+            onUpdate: function (self) {
+              var pt = pathEl.getPointAtLength(len * self.progress);
+              runner.setAttribute("transform", "translate(" + (pt.x - 36) + "," + (pt.y - 36) + ")");
+            },
+          });
+        }
+
+        var board = document.querySelector("[data-map-board]");
+        if (board && mapSec) {
+          gsap.fromTo(
+            board,
+            { y: 0, rotate: 0 },
+            {
+              y: -28,
+              rotate: -0.8,
+              ease: "none",
+              scrollTrigger: { trigger: mapSec, start: "top 25%", end: "bottom top", scrub: 1 },
+            }
+          );
+        }
+
+        window.addEventListener("load", function () {
+          ScrollTrigger.refresh();
+          unstickPassedSections();
+        });
+        window.addEventListener("hashchange", function () {
+          requestAnimationFrame(function () {
+            ScrollTrigger.refresh();
+            unstickPassedSections();
+          });
+        });
+        requestAnimationFrame(function () {
+          ScrollTrigger.refresh();
+          unstickPassedSections();
+        });
+      })();
+    </script>
+  </body>
+</html>
